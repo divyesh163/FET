@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+        <title>MovieLand</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0b12;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+ 
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: #151520;
+        }
+
+        .logo {
+            color: #c084fc;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #c084fc;
+        }
+
+     
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(90deg, #0b0b12dd, #27113bdd),
+            url("https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1600")
+            center/cover;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .hero span {
+            color: #c084fc;
+        }
+
+        .hero p {
+            color: #ccc;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            width: 300px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .search-box button {
+            padding: 12px 20px;
+            background: #9333ea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+       
+        .movies {
+            padding: 45px 7%;
+        }
+
+        .movies h2 {
+            margin-bottom: 25px;
+            font-size: 27px;
+        }
+
+        .filters {
+            margin-bottom: 25px;
+        }
+
+        .filters select {
+            padding: 10px;
+            background: #191925;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+        }
+
+        .movie-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .movie-card {
+            background: #191925;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .movie-info p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .rating {
+            color: #fbbf24 !important;
+            margin-top: 8px;
+        }
+
+    
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #151520;
+            color: #aaa;
+            margin-top: 40px;
+        }
+
+        
+        @media(max-width: 800px) {
+            .movie-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .search-box input {
+                width: 65%;
+            }
+
+            .movie-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .movie-card img {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">🎬 MovieLand</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#categories">Categories</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+
+        <h1>Welcome to <span>MovieLand</span></h1>
+
+        <p>Discover movies you'll love. Find your next favourite film!</p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="search"
+                placeholder="Search for a movie..."
+            >
+
+            <button onclick="searchMovies()">Search</button>
+        </div>
+
+    </section>
+
+    <!-- Movies -->
+    <section class="movies" id="movies">
+
+        <h2>🔥 Popular Movies</h2>
+
+        <!-- Categories -->
+        <div class="filters" id="categories">
+
+            <select id="genre" onchange="searchMovies()">
+                <option value="All">All Categories</option>
+                <option value="Action">Action</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Romance">Romance</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Horror">Horror</option>
+            </select>
+
+        </div>
+
+        <!-- Movie Cards -->
+        <div class="movie-container" id="movieContainer">
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 MovieLand | Made for Movie Lovers 🎬</p>
+    </footer>
+
+    <script>
+
+        // Movie Database
+
+        const movies = [
+
+            {
+                name: "Interstellar",
+                genre: "Sci-Fi",
+                year: 2014,
+                rating: 8.7,
+                image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+            },
+
+            {
+                name: "The Dark Knight",
+                genre: "Action",
+                year: 2008,
+                rating: 9.0,
+                image: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
+            },
+
+            {
+                name: "La La Land",
+                genre: "Romance",
+                year: 2016,
+                rating: 8.0,
+                image: "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg"
+            },
+
+            {
+                name: "Inception",
+                genre: "Sci-Fi",
+                year: 2010,
+                rating: 8.8,
+                image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+            },
+
+            {
+                name: "The Conjuring",
+                genre: "Horror",
+                year: 2013,
+                rating: 7.5,
+                image: "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg"
+            },
+
+            {
+                name: "Coco",
+                genre: "Comedy",
+                year: 2017,
+                rating: 8.4,
+                image: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg"
+            },
+
+            {
+                name: "The Notebook",
+                genre: "Romance",
+                year: 2004,
+                rating: 7.8,
+                image: "https://image.tmdb.org/t/p/w500/rNzQyW4f8B8cQeg7Dgj3n6eG5Gk.jpg"
+            },
+
+            {
+                name: "Knives Out",
+                genre: "Comedy",
+                year: 2019,
+                rating: 7.9,
+                image: "https://image.tmdb.org/t/p/w500/pThyQovXQrw2m0s9x82twj48Jq4.jpg"
+            }
+
+        ];
+
+        // Display Movies
+
+        function searchMovies() {
+
+            let search = document.getElementById("search")
+                .value.toLowerCase();
+
+            let genre = document.getElementById("genre").value;
+
+            let filteredMovies = movies.filter(movie => {
+
+                return movie.name.toLowerCase().includes(search)
+                    && (genre === "All" || movie.genre === genre);
+
+            });
+
+            let output = "";
+
+            filteredMovies.forEach(movie => {
+
+                output += `
+                    <div class="movie-card">
+
+                        <img src="${movie.image}"
+                             alt="${movie.name}"
+                             onerror="this.src='https://placehold.co/500x720/191925/c084fc?text=Movie'">
+
+                        <div class="movie-info">
+
+                            <h3>${movie.name}</h3>
+
+                            <p>${movie.genre} | ${movie.year}</p>
+
+                            <p class="rating">
+                                ⭐ ${movie.rating}/10
+                            </p>
+
+                        </div>
+
+                    </div>
+                `;
+
+            });
+
+            document.getElementById("movieContainer").innerHTML =
+                output || "<p>No movies found.</p>";
+
+        }
+
+        // Show all movies when website opens
+
+        searchMovies();
+
+    </script>
+
+</body>
+</html>
